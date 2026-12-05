@@ -44,4 +44,12 @@ public class DiscountTests
     {
         Assert.That(DiscountCalculator.ParseAmount(text), Is.EqualTo(expected));
     }
+    
+    // REG-01: 5000 тг-де жеңілдік 0 % болып кеткен регрессия қайталанбауы үшін.
+    // Smoke санатына қосылды, енді мұндай қатені алғашқы тексеру табады.
+    [TestCase(5000, 5, TestName = "REG01_5000тг_5%", Category = "Smoke")]
+    public void Regression_Boundary5000(int amount, int expected)
+    {
+        Assert.That(DiscountCalculator.GetPercent(amount), Is.EqualTo(expected));
+    }
 }
