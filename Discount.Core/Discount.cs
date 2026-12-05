@@ -8,7 +8,7 @@ public static class DiscountCalculator
     {
         if (amount < 0)
             throw new ArgumentOutOfRangeException(nameof(amount), "Сома теріс болмауы керек");
-        if (amount <= 5000)
+        if (amount < 5000)
             return 0;
         if (amount <= 20000)
             return 5;
