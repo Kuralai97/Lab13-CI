@@ -1,0 +1,35 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Кодты алу
+        uses: actions/checkout@v4
+
+      - name: .NET 8 орнату
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Пакеттерді жүктеу
+        run: dotnet restore
+
+      - name: Жинау (build)
+        run: dotnet build --no-restore
+
+      - name: Дымовые тесты (Smoke)
+        run: dotnet test --no-build --filter "TestCategory=Smoke" --verbosity normal
+
+      - name: Регрессиялық тесттер (Regression) + қамту
+        run: dotnet test --no-build --filter "TestCategory=Regression" --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./coverage
+
+      - name: Қамту есебін сақтау (артефакт)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/**/coverage.cobertura.xml
